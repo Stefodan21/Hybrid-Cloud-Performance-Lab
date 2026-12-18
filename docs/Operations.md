@@ -7,7 +7,7 @@ This page captures the operational runbooks and standard procedures for the plat
 ## Standard procedures
 
 - Deploy infrastructure with Terraform
-- Manage the three Azure virtual machines as a fixed application tier
+- Manage the Azure Linux VM scale set as the application tier
 - Validate failover and recovery assumptions
 - Confirm backup and restore readiness
 - Refresh Ansible inventory entries from Terraform outputs after each deployment

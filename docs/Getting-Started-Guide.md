@@ -55,7 +55,7 @@ This guide captures the first-time Azure setup steps for the platform, including
    terraform apply -var-file=terraform.tfvars
    ```
 
-7. Confirm the deployment in Azure and review the three virtual machines, load balancer, subnet NSG, and Cosmos DB resources.
+7. Confirm the deployment in Azure and review the VM scale set instances, load balancer, subnet NSG, and Cosmos DB resources.
 8. Capture the Azure VM private IP outputs and use them to update the Ansible inventory files.
 
 ## Notes

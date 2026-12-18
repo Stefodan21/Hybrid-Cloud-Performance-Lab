@@ -1,0 +1,6 @@
+- name: Tune trading hosts
+  hosts: trading
+  become: true
+  roles:
+    - network_tuning
+    - storage_config

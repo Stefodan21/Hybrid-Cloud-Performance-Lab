@@ -1,0 +1,2 @@
+- name: Configure firewall rules
+  ansible.builtin.include_tasks: configure.yml

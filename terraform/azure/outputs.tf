@@ -1,11 +1,11 @@
-output "azure_vm_names" {
-  description = "Names of the Azure virtual machines."
-  value       = azurerm_linux_virtual_machine.app[*].name
+output "azure_vm_scale_set_name" {
+  description = "Name of the Azure Linux VM scale set."
+  value       = azurerm_linux_virtual_machine_scale_set.app.name
 }
 
-output "azure_vm_private_ips" {
-  description = "Private IP addresses assigned to the Azure virtual machines."
-  value       = azurerm_network_interface.app[*].private_ip_address
+output "azure_vm_scale_set_id" {
+  description = "Resource ID of the Azure Linux VM scale set."
+  value       = azurerm_linux_virtual_machine_scale_set.app.id
 }
 
 output "azure_load_balancer_public_ip_id" {

@@ -51,14 +51,6 @@ ansible/
     │   │   └── main.yml         # Main task file for deploying monitoring agents, exporters, and related setup steps
     │   └── vars/                # Stores role-specific values that make the monitoring setup flexible and reusable
     │       └── main.yml         # Variables for service names, ports, endpoints, thresholds, and other monitoring settings
-
-    └── Stress_test/             # Role for generating load so monitoring can be validated under pressure
-        ├── handlers/            # Handlers for any cleanup or follow-up actions after stress tasks
-        │   └── main.yml         # Optional cleanup or follow-up actions after stress tasks
-        ├── tasks/               # Main task logic for stress generation
-        │   └── main.yml         # Entry point for CPU, network, and TCP stress tasks
-        └── vars/                # Variables for stress duration, methods, and workload settings
-            └── main.yml         # Variables used by the stress-test role
 ```
 
 ## What each part does

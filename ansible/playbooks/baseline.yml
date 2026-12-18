@@ -1,0 +1,7 @@
+- name: Baseline for every host
+  hosts: all
+  become: true
+  roles:
+    - common
+    - time_sync
+    - firewall

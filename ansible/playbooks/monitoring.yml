@@ -1,0 +1,5 @@
+- name: Collect monitoring data
+  hosts: all
+  become: true
+  roles:
+    - monitoring

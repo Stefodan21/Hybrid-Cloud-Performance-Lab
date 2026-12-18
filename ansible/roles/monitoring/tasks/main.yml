@@ -1,25 +1,31 @@
 ---
 
-# roles/monitoring/tasks/main.yml
-
-- name: Stress test
-
-- name: Gather Kernel level metrics
+- name: Stress CPU and scheduler for kernel metrics sampling
   ansible.builtin.shell: |
-    echo "Scheduler delays:" && cat /proc/schedstat
-    echo "SoftIRQ load:" && cat /proc/softirqs
-    echo "Packet processing:" && cat /proc/net/softnet_stat
-    echo "CPU contention:" && mpstat
-    echo "Memory pressure (page faults):" && vmstat -s | grep "page"
-  register: kernel_metrics
+    set -o pipefail
+    stress-ng --cpu 0 --cpu-method matrixprod --timeout 60s
+  args:
+    executable: /bin/bash
   changed_when: false
+  async: 65
+  poll: 0
 
-- name: Gather virtual NIC metrics
+- name: Stress virtual NIC for network metrics sampling
+  ansible.builtin.shell: |
+    set -o pipefail
+    stress-ng --sock 4 --sock-ops 100000 --timeout 60s
+  args:
+    executable: /bin/bash
+  changed_when: false
+  async: 65
+  poll: 0
 
-- name: Gather TCP-level metrics
-
-- name: Gather Storage metrics
-
-- name: Gather Network path metrics
-
-- name: Write results to file
+- name: Stress TCP connections for TCP metrics sampling
+  ansible.builtin.shell: |
+    set -o pipefail
+    stress-ng --sock 8 --sock-ops 200000 --sock-domain ipv4 --timeout 60s
+  args:
+    executable: /bin/bash
+  changed_when: false
+  async: 65
+  poll: 0

@@ -33,6 +33,7 @@ application gateway > web app > employee app > azure load balancer > database
 **Options Considered:**  
 - **Single `Standard_A2_v2` VM** — Lower operational overhead, but not enough separation for a multi-node application tier.
 - **Three standalone Linux VMs** — Keeps the deployment straightforward while still allowing a small, load-balanced application tier.
+- **Azure Linux VM scale set** — Provides repeatable instance management and simpler horizontal scaling for the application tier.
 
 **Acceptance Criteria:**  
 - The compute layer must be affordable for testing.
@@ -41,12 +42,12 @@ application gateway > web app > employee app > azure load balancer > database
 - The compute layer must support a public load balancer and predictable host inventory.
 
 **Decision:**  
-- Use **three standalone Azure Linux VMs** with `Standard_A2_v2` sizing and a Terraform-generated SSH key (`tls_private_key`) so the hosts can be accessed securely over SSH and used to run Docker containers during testing.
+- Use an **Azure Linux VM scale set** with `Standard_A2_v2` sizing and a Terraform-generated SSH key (`tls_private_key`) so the application tier can be managed consistently and used to run Docker containers during testing.
 
 **Impact:**  
 - Keeps the deployment simple while preserving a realistic multi-node layout.
 - Matches the Terraform implementation and load balancer backend pool configuration.
-- Makes inventory generation and operational troubleshooting more direct than scale-set-based instance management.
+- Makes instance replacement, scaling, and inventory generation more consistent than manually managing separate VMs.
 
 
 ## Storage Table Choice
